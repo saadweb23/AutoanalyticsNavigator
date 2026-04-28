@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Analytics Navigator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" sizes="32x32" href="icon/favicon-32x32.png" type="image/png">
+</head>
+<body>
+    <div class="bg-grid"></div>
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+
+<!-- ════════════════════════ LOGIN ════════════════════════ -->
+<div id="login-screen" class="screen active">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 22 L10 14 L16 17 L22 8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18 6 L24 6 L24 12" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="6" cy="22" r="2.5" fill="rgba(255,255,255,0.5)"/>
+          <circle cx="14" cy="17" r="2" fill="rgba(255,255,255,0.4)"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-title">AutoAnalytics</span>
+        <span class="logo-sub">Navigator</span>
+      </div>
+    </div>
+
+    <h2 class="login-heading">Welcome back</h2>
+    <p class="login-subheading">Sign in to your analytics workspace</p>
+
+    <div class="form-group">
+      <label class="form-label">Username</label>
+      <input id="username" class="form-input" type="text" placeholder="Enter username" autocomplete="off">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input id="password" class="form-input" type="password" placeholder="Enter password">
+    </div>
+    <p class="login-error" id="login-error">Invalid credentials. Try admin / admin</p>
+    <button class="login-btn" onclick="handleLogin()">Sign In &rarr;</button>
+    <p class="login-hint">Demo credentials: <span>admin</span> / <span>admin</span></p>
+  </div>
+</div>
+
+<!-- ════════════════════════ APP ════════════════════════ -->
+<div id="app-screen" class="screen">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon" style="width:38px;height:38px;border-radius:10px;">
+        <svg viewBox="0 0 28 28" fill="none" width="22" height="22">
+          <path d="M4 22 L10 14 L16 17 L22 8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18 6 L24 6 L24 12" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-title">AutoAnalytics</span>
+        <span class="logo-sub" style="font-size:10px;">Navigator</span>
+      </div>
+    </div>
+
+    <span class="sidebar-section-label">Main</span>
+    <div class="nav-item active" onclick="showPage('dashboard', this)">
+      <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </div>
+    <div class="nav-item" onclick="showPage('upload', this)">
+      <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M16 10l-4-4-4 4M12 6v10"/></svg>
+      Upload Data
+    </div>
+    <div class="nav-item" onclick="showPage('pipeline', this)">
+      <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      AI Pipeline
+      <span class="nav-badge">Live</span>
+    </div>
+    <div class="nav-item" onclick="showPage('insights', this)">
+      <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Insights
+    </div>
+    <div class="nav-item" onclick="showPage('reports', this)">
+      <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      Reports
+    </div>
+
+    <span class="sidebar-section-label">AI Tools</span>
+    <div class="nav-item" onclick="showPage('chat', this)">
+      <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      AI Chat
+      <span class="nav-badge" style="background:var(--amber);color:#fff;">New</span>
+    </div>
+    <div class="nav-item" onclick="showPage('agents', this)">
+      <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+      Agent Monitor
+    </div>
+
+    <span class="sidebar-section-label">System</span>
+    <div class="nav-item" onclick="showPage('settings', this)">
+      <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      Settings
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="user-pill">
+        <div class="avatar">AD</div>
+        <div>
+          <div class="user-name">Admin User</div>
+          <div class="user-role">Administrator</div>
+        </div>
+        <div class="logout-btn" onclick="handleLogout()" title="Logout">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <div class="topbar">
+      <span class="topbar-title" id="topbar-title">Dashboard</span>
+      <div class="topbar-actions">
+        <div class="icon-btn">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </div>
+        <div class="icon-btn">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <span class="notif-dot"></span>
+        </div>
+        <div class="avatar" style="width:36px;height:36px;font-size:12px;cursor:pointer;">AD</div>
+      </div>
+    </div>
+
+    <!-- ── DASHBOARD PAGE ── -->
+    <div id="page-dashboard" class="page active">
+      <div class="page-inner">
+        <div class="welcome-banner">
+          <div class="welcome-tag">
+            <svg width="12" height="12" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            AI-Powered Analytics
+          </div>
+          <h1 class="welcome-h1">Welcome to <span class="highlight">AutoAnalytics Navigator</span></h1>
+          <p class="welcome-desc">Your intelligent multi-agent analytics platform. Automate data cleaning, generate insights, and get strategic narratives — all without writing a single line of code.</p>
+          <div class="welcome-actions">
+            <button class="btn-primary" onclick="showPage('upload', document.querySelector('.nav-item:nth-child(4)'))">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M16 10l-4-4-4 4M12 6v10"/></svg>
+              Upload Dataset
+            </button>
+            <button class="btn-secondary" onclick="showPage('chat', document.querySelectorAll('.nav-item')[5])">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+              Ask AI Anything
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card green">
+            <div class="stat-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+            <div class="stat-label">Datasets Processed</div>
+            <div class="stat-value" style="color:var(--teal-200)">247</div>
+            <div class="stat-change up">↑ 12% this week</div>
+          </div>
+          <div class="stat-card amber">
+            <div class="stat-icon" style="background:var(--amber-dim)"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+            <div class="stat-label">AI Agents Active</div>
+            <div class="stat-value" style="color:var(--amber)">6</div>
+            <div class="stat-change up" style="color:var(--amber)">3 running now</div>
+          </div>
+          <div class="stat-card blue">
+            <div class="stat-icon" style="background:rgba(55,138,221,0.12)"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg></div>
+            <div class="stat-label">Reports Generated</div>
+            <div class="stat-value" style="color:var(--blue)">89</div>
+            <div class="stat-change up" style="color:var(--blue)">↑ 8% this month</div>
+          </div>
+          <div class="stat-card red">
+            <div class="stat-icon" style="background:rgba(226,75,74,0.1)"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+            <div class="stat-label">Avg. Time-to-Insight</div>
+            <div class="stat-value" style="color:var(--red)">4.2<span style="font-size:16px;font-weight:500">min</span></div>
+            <div class="stat-change down">↓ 61% vs manual</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Bar Chart -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Weekly Data Processing Volume</div>
+                <div class="card-subtitle">Rows processed per day (thousands)</div>
+              </div>
+              <span class="tag success">Live</span>
+            </div>
+            <div class="bar-chart" style="height:100px;">
+              <div class="bar" style="height:40%;" title="Mon"></div>
+              <div class="bar" style="height:65%;" title="Tue"></div>
+              <div class="bar" style="height:50%;" title="Wed"></div>
+              <div class="bar" style="height:80%;" title="Thu"></div>
+              <div class="bar active" style="height:95%;" title="Fri"></div>
+              <div class="bar" style="height:55%;" title="Sat"></div>
+              <div class="bar" style="height:70%;" title="Sun"></div>
+            </div>
+            <div style="display:flex;gap:14px;margin-top:10px;">
+              <div style="font-size:11px;color:var(--text-muted)">Mon</div>
+              <div style="font-size:11px;color:var(--text-muted)">Tue</div>
+              <div style="font-size:11px;color:var(--text-muted)">Wed</div>
+              <div style="font-size:11px;color:var(--text-muted)">Thu</div>
+              <div style="font-size:11px;color:var(--teal-200);font-weight:600">Fri ↑</div>
+              <div style="font-size:11px;color:var(--text-muted)">Sat</div>
+              <div style="font-size:11px;color:var(--text-muted)">Sun</div>
+            </div>
+          </div>
+
+          <!-- Activity Feed -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Recent Activity</div>
+                <div class="card-subtitle">Live system events</div>
+              </div>
+              <span class="tag info">Auto-refresh</span>
+            </div>
+            <div class="activity-list">
+              <div class="activity-item">
+                <div class="activity-dot green"></div>
+                <div>
+                  <div class="activity-text"><strong>Cleaning Agent</strong> completed — Superstore dataset. 1,204 anomalies fixed.</div>
+                  <div class="activity-time">2 minutes ago</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot amber"></div>
+                <div>
+                  <div class="activity-text"><strong>Insight Agent</strong> generating narrative for Q2 Sales Report...</div>
+                  <div class="activity-time">8 minutes ago</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot blue"></div>
+                <div>
+                  <div class="activity-text"><strong>New report</strong> published: "Karachi E-Commerce Performance Map"</div>
+                  <div class="activity-time">34 minutes ago</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot green"></div>
+                <div>
+                  <div class="activity-text"><strong>Profiler Agent</strong> scanned HR dataset — 14 columns, 3 quality issues.</div>
+                  <div class="activity-time">1 hour ago</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pipeline Health + Data Quality -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Data Quality Score</div>
+              <span class="tag success">Excellent</span>
+            </div>
+            <div class="donut-wrap">
+              <svg class="donut-svg" width="120" height="120" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="50" fill="none" stroke="var(--surface-3)" stroke-width="12"/>
+                <circle cx="60" cy="60" r="50" fill="none" stroke="var(--teal-400)" stroke-width="12"
+                  stroke-dasharray="283" stroke-dashoffset="42" stroke-linecap="round"/>
+              </svg>
+              <div class="donut-label">85%<div class="donut-sublabel">quality</div></div>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-label"><span class="pname">Completeness</span><span class="pval">94%</span></div>
+              <div class="progress-track"><div class="progress-fill" style="width:94%;"></div></div>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-label"><span class="pname">Consistency</span><span class="pval">88%</span></div>
+              <div class="progress-track"><div class="progress-fill" style="width:88%;"></div></div>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-label"><span class="pname">Accuracy</span><span class="pval">79%</span></div>
+              <div class="progress-track"><div class="progress-fill" style="width:79%;"></div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Recent Datasets</div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Dataset</th><th>Rows</th><th>Quality</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Superstore Sales</td>
+                    <td>9,994</td>
+                    <td>92%</td>
+                    <td><span class="tag success">Clean</span></td>
+                  </tr>
+                  <tr>
+                    <td>HR Workforce</td>
+                    <td>4,410</td>
+                    <td>76%</td>
+                    <td><span class="tag warning">Cleaning</span></td>
+                  </tr>
+                  <tr>
+                    <td>Finance Q2</td>
+                    <td>12,003</td>
+                    <td>88%</td>
+                    <td><span class="tag success">Clean</span></td>
+                  </tr>
+                  <tr>
+                    <td>Customer Churn</td>
+                    <td>7,043</td>
+                    <td>61%</td>
+                    <td><span class="tag error">Issues</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── UPLOAD PAGE ── -->
+    <div id="page-upload" class="page">
+      <div class="page-inner">
+        <div style="margin-bottom:2rem;">
+          <h2 style="font-family:var(--font-display);font-size:26px;font-weight:800;margin-bottom:6px;">Upload Dataset</h2>
+          <p style="color:var(--text-secondary);font-size:14px;">Drop your raw data — the AI Pipeline will handle cleaning, profiling and analysis automatically.</p>
+        </div>
+        <div class="upload-zone" onclick="simulateUpload()">
+          <div class="upload-icon">
+            <svg fill="none" viewBox="0 0 24 24" stroke="var(--accent)" stroke-width="2"><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M16 10l-4-4-4 4M12 6v10"/></svg>
+          </div>
+          <div class="upload-title">Drop your file here or click to browse</div>
+          <div class="upload-desc" style="margin-top:6px;">Supports CSV, XLSX, JSON, Parquet — max 100MB</div>
+          <button class="btn-primary" style="margin-top:1.25rem;" onclick="event.stopPropagation();simulateUpload()">Select File</button>
+        </div>
+        <div id="upload-feedback" style="display:none;" class="card">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:1.25rem;">
+            <div style="width:40px;height:40px;background:rgba(29,158,117,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+              <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="var(--teal-200)" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div>
+              <div style="font-weight:600;font-size:14px;">superstore_sales.csv</div>
+              <div style="font-size:12px;color:var(--text-muted);">9,994 rows &middot; 21 columns &middot; 2.3 MB</div>
+            </div>
+            <span class="tag success" style="margin-left:auto;">Uploaded</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-label"><span class="pname">Profiling Schema</span><span class="pval">100%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:100%;"></div></div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-label"><span class="pname">Detecting Anomalies</span><span class="pval">100%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:100%;"></div></div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-label"><span class="pname">Imputing Missing Values</span><span class="pval">87%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:87%;background:linear-gradient(90deg,var(--amber),#f7c775);"></div></div>
+          </div>
+          <button class="btn-primary" style="margin-top:1rem;" onclick="showPage('pipeline', document.querySelectorAll('.nav-item')[2])">View Pipeline →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PIPELINE PAGE ── -->
+    <div id="page-pipeline" class="page">
+      <div class="page-inner">
+        <div style="margin-bottom:2rem;">
+          <h2 style="font-family:var(--font-display);font-size:26px;font-weight:800;margin-bottom:6px;">AI Pipeline</h2>
+          <p style="color:var(--text-secondary);font-size:14px;">Multi-agent workflow — from raw data to strategic narrative, fully automated.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Pipeline Stages</div><span class="tag warning">Running</span></div>
+            <div class="pipeline">
+              <div class="pipeline-step">
+                <div class="step-num done">✓</div>
+                <div><div class="step-title">Data Profiler Agent</div><div class="step-desc">Schema detection, distribution analysis, null mapping complete.</div></div>
+              </div>
+              <div class="pipeline-step">
+                <div class="step-num done">✓</div>
+                <div><div class="step-title">Cleaning & Imputation Agent</div><div class="step-desc">1,204 anomalies corrected, 87 nulls imputed via ML inference.</div></div>
+              </div>
+              <div class="pipeline-step">
+                <div class="step-num active">3</div>
+                <div><div class="step-title">Analysis Agent</div><div class="step-desc">Running correlation, segmentation & trend models... 68% done.</div></div>
+              </div>
+              <div class="pipeline-step">
+                <div class="step-num pending">4</div>
+                <div><div class="step-title">Visualization Agent</div><div class="step-desc">Waiting for analysis output to generate charts.</div></div>
+              </div>
+              <div class="pipeline-step">
+                <div class="step-num pending">5</div>
+                <div><div class="step-title">Narrative Report Agent</div><div class="step-desc">Will draft executive summary with strategic recommendations.</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Agent Monitor</div></div>
+            <div class="agent-grid">
+              <div class="agent-row">
+                <div class="agent-status-dot online"></div>
+                <div><div class="agent-name">Data Profiler</div><div class="agent-task">Idle — last ran 4m ago</div></div>
+                <span class="agent-badge online">Online</span>
+              </div>
+              <div class="agent-row">
+                <div class="agent-status-dot online"></div>
+                <div><div class="agent-name">Cleaning Agent</div><div class="agent-task">Idle — last ran 2m ago</div></div>
+                <span class="agent-badge online">Online</span>
+              </div>
+              <div class="agent-row">
+                <div class="agent-status-dot online" style="animation-name:pulse;background:var(--amber);box-shadow:none;"></div>
+                <div><div class="agent-name">Analysis Agent</div><div class="agent-task">Processing correlation matrix...</div></div>
+                <span class="agent-badge idle">Running</span>
+              </div>
+              <div class="agent-row">
+                <div class="agent-status-dot offline"></div>
+                <div><div class="agent-name">Visualization Agent</div><div class="agent-task">Awaiting upstream data</div></div>
+                <span class="agent-badge offline">Waiting</span>
+              </div>
+              <div class="agent-row">
+                <div class="agent-status-dot offline"></div>
+                <div><div class="agent-name">Narrative Agent</div><div class="agent-task">Awaiting upstream data</div></div>
+                <span class="agent-badge offline">Waiting</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── INSIGHTS PAGE ── -->
+    <div id="page-insights" class="page">
+      <div class="page-inner">
+        <div style="margin-bottom:2rem;">
+          <h2 style="font-family:var(--font-display);font-size:26px;font-weight:800;margin-bottom:6px;">Insights</h2>
+          <p style="color:var(--text-secondary);font-size:14px;">AI-discovered patterns and strategic recommendations from your data.</p>
+        </div>
+        <div class="grid-3" style="grid-template-columns:1fr 1fr 1fr;">
+          <div class="card" style="border-top:2px solid var(--teal-400);">
+            <div style="font-size:24px;margin-bottom:10px;">📈</div>
+            <div class="card-title" style="margin-bottom:6px;">Sales Trend Up 23%</div>
+            <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;">Technology category outperforming all segments. Peak sales on Fridays. Recommend increasing stock before weekends.</div>
+            <div style="margin-top:14px;"><span class="tag success">High Confidence</span></div>
+          </div>
+          <div class="card" style="border-top:2px solid var(--amber);">
+            <div style="font-size:24px;margin-bottom:10px;">⚠️</div>
+            <div class="card-title" style="margin-bottom:6px;">Churn Risk: 1,240 Customers</div>
+            <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;">Customers inactive 45+ days show 78% churn probability. Retention campaign with 15% discount is projected to recover 60%.</div>
+            <div style="margin-top:14px;"><span class="tag warning">Action Required</span></div>
+          </div>
+          <div class="card" style="border-top:2px solid var(--blue);">
+            <div style="font-size:24px;margin-bottom:10px;">🗺️</div>
+            <div class="card-title" style="margin-bottom:6px;">Karachi Region Opportunity</div>
+            <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;">DHA & Clifton show 3× average conversion rates vs other zones. Recommend geo-targeted campaign allocation.</div>
+            <div style="margin-top:14px;"><span class="tag info">Opportunity</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">All Insights</div></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Insight</th><th>Category</th><th>Impact</th><th>Confidence</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Weekend sales spike +40%</td><td>Sales</td><td>High</td><td>94%</td><td><span class="tag success">Active</span></td></tr>
+                <tr><td>Furniture returns exceeding threshold</td><td>Operations</td><td>Medium</td><td>87%</td><td><span class="tag warning">Review</span></td></tr>
+                <tr><td>New customer LTV dropping in Q3</td><td>Finance</td><td>High</td><td>82%</td><td><span class="tag error">Alert</span></td></tr>
+                <tr><td>HR overtime cost up 18% MoM</td><td>HR</td><td>Medium</td><td>91%</td><td><span class="tag warning">Review</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── REPORTS PAGE ── -->
+    <div id="page-reports" class="page">
+      <div class="page-inner">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;">
+          <div>
+            <h2 style="font-family:var(--font-display);font-size:26px;font-weight:800;margin-bottom:6px;">Reports</h2>
+            <p style="color:var(--text-secondary);font-size:14px;">AI-generated strategic narrative reports, ready to share.</p>
+          </div>
+          <button class="btn-primary">+ Generate Report</button>
+        </div>
+        <div class="table-wrap card">
+          <table>
+            <thead><tr><th>Report Title</th><th>Dataset</th><th>Pages</th><th>Generated</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>Q2 Sales Performance Report</td>
+                <td>Superstore Sales</td>
+                <td>12</td>
+                <td>Today</td>
+                <td><span class="tag success">Ready</span></td>
+                <td><span style="color:var(--accent);font-size:12px;cursor:pointer;font-weight:600;">Download</span></td>
+              </tr>
+              <tr>
+                <td>HR Workforce Analytics</td>
+                <td>HR Dataset</td>
+                <td>8</td>
+                <td>Yesterday</td>
+                <td><span class="tag warning">Draft</span></td>
+                <td><span style="color:var(--accent);font-size:12px;cursor:pointer;font-weight:600;">View</span></td>
+              </tr>
+              <tr>
+                <td>Customer Churn Risk Analysis</td>
+                <td>CRM Data</td>
+                <td>15</td>
+                <td>3 days ago</td>
+                <td><span class="tag success">Ready</span></td>
+                <td><span style="color:var(--accent);font-size:12px;cursor:pointer;font-weight:600;">Download</span></td>
+              </tr>
+              <tr>
+                <td>Finance Risk Dashboard</td>
+                <td>Finance Q2</td>
+                <td>10</td>
+                <td>1 week ago</td>
+                <td><span class="tag success">Ready</span></td>
+                <td><span style="color:var(--accent);font-size:12px;cursor:pointer;font-weight:600;">Download</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CHAT PAGE ── -->
+    <div id="page-chat" class="page" style="padding:0;">
+      <div class="chat-layout">
+        <div class="chat-messages" id="chat-messages">
+          <div style="text-align:center;padding:1rem 0;">
+            <div style="display:inline-flex;flex-direction:column;align-items:center;gap:10px;">
+              <div class="logo-icon" style="width:52px;height:52px;border-radius:14px;margin:0 auto;">
+                <svg viewBox="0 0 28 28" fill="none" width="28" height="28"><path d="M4 22 L10 14 L16 17 L22 8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 6 L24 6 L24 12" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div style="font-family:var(--font-display);font-size:18px;font-weight:700;">AutoAnalytics AI</div>
+              <div style="font-size:13px;color:var(--text-muted);">Powered by Gemini — Ask anything about your data</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="chat-sender">
+              <div class="chat-avatar-sm">AI</div>
+              AutoAnalytics Navigator
+            </div>
+            <div class="chat-bubble bot">
+              <strong>Welcome! I'm your AI Analytics Navigator.</strong><br><br>
+              I can help you understand your uploaded datasets, explain trends, generate SQL queries, summarize reports, and give strategic recommendations. Your data is already loaded — just ask me anything!
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-suggestions" id="chat-suggestions">
+          <div class="suggestion-chip" onclick="sendSuggestion(this)">What are the top sales trends?</div>
+          <div class="suggestion-chip" onclick="sendSuggestion(this)">Summarize the Superstore dataset</div>
+          <div class="suggestion-chip" onclick="sendSuggestion(this)">Which product category has highest profit?</div>
+          <div class="suggestion-chip" onclick="sendSuggestion(this)">Show data quality issues</div>
+        </div>
+
+        <div class="chat-input-bar">
+          <textarea class="chat-input" id="chat-input" placeholder="Ask about your data..." rows="1"
+            onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}"
+            oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"></textarea>
+          <button class="chat-send-btn" onclick="sendChat()">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── AGENTS PAGE ── -->
+    <div id="page-agents" class="page">
+      <div class="page-inner">
+        <div style="margin-bottom:2rem;">
+          <h2 style="font-family:var(--font-display);font-size:26px;font-weight:800;margin-bottom:6px;">Agent Monitor</h2>
+          <p style="color:var(--text-secondary);font-size:14px;">Real-time status of all AI agents in the system.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><div class="card-title">All Agents</div><span class="tag success">5/6 Online</span></div>
+            <div class="agent-grid">
+              <div class="agent-row"><div class="agent-status-dot online"></div><div><div class="agent-name">Data Profiler Agent</div><div class="agent-task">Detects schema, distributions & nulls</div></div><span class="agent-badge online">Idle</span></div>
+              <div class="agent-row"><div class="agent-status-dot online"></div><div><div class="agent-name">Cleaning Agent</div><div class="agent-task">Fixes dirty data & imputes values</div></div><span class="agent-badge online">Idle</span></div>
+              <div class="agent-row" style="border-color:rgba(239,159,39,0.3);"><div class="agent-status-dot idle"></div><div><div class="agent-name">Analysis Agent</div><div class="agent-task">Running correlation on Superstore...</div></div><span class="agent-badge idle">Running</span></div>
+              <div class="agent-row"><div class="agent-status-dot online"></div><div><div class="agent-name">Visualization Agent</div><div class="agent-task">Generates charts and dashboards</div></div><span class="agent-badge online">Idle</span></div>
+              <div class="agent-row"><div class="agent-status-dot online"></div><div><div class="agent-name">Narrative Report Agent</div><div class="agent-task">Writes executive summaries</div></div><span class="agent-badge online">Idle</span></div>
+              <div class="agent-row"><div class="agent-status-dot offline"></div><div><div class="agent-name">Gemini Chat Agent</div><div class="agent-task">Natural language Q&A on data</div></div><span class="agent-badge offline">Offline</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Agent Performance (7d)</div></div>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div class="progress-wrap" style="margin:0;">
+                <div class="progress-label"><span class="pname">Profiler Accuracy</span><span class="pval">98%</span></div>
+                <div class="progress-track"><div class="progress-fill" style="width:98%;"></div></div>
+              </div>
+              <div class="progress-wrap" style="margin:0;">
+                <div class="progress-label"><span class="pname">Cleaning Precision</span><span class="pval">95%</span></div>
+                <div class="progress-track"><div class="progress-fill" style="width:95%;"></div></div>
+              </div>
+              <div class="progress-wrap" style="margin:0;">
+                <div class="progress-label"><span class="pname">Analysis Depth Score</span><span class="pval">87%</span></div>
+                <div class="progress-track"><div class="progress-fill" style="width:87%;"></div></div>
+              </div>
+              <div class="progress-wrap" style="margin:0;">
+                <div class="progress-label"><span class="pname">Report Quality</span><span class="pval">91%</span></div>
+                <div class="progress-track"><div class="progress-fill" style="width:91%;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SETTINGS PAGE ── -->
+    <div id="page-settings" class="page">
+      <div class="page-inner">
+        <div style="margin-bottom:2rem;">
+          <h2 style="font-family:var(--font-display);font-size:26px;font-weight:800;margin-bottom:6px;">Settings</h2>
+          <p style="color:var(--text-secondary);font-size:14px;">Configure your analytics workspace and AI preferences.</p>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="settings-section">
+              <div class="settings-section-title">
+                <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="var(--accent)" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                AI Engine
+              </div>
+              <div class="card">
+                <div class="settings-row">
+                  <div><div class="settings-label">Auto Data Cleaning</div><div class="settings-desc">Automatically clean uploaded datasets</div></div>
+                  <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+                </div>
+                <div class="settings-row">
+                  <div><div class="settings-label">Narrative Reports</div><div class="settings-desc">Generate AI written executive summaries</div></div>
+                  <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+                </div>
+                <div class="settings-row">
+                  <div><div class="settings-label">Gemini Chat (Beta)</div><div class="settings-desc">Enable AI Q&amp;A on your data</div></div>
+                  <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+                </div>
+                <div class="settings-row">
+                  <div><div class="settings-label">Anomaly Alerts</div><div class="settings-desc">Get notified of data quality issues</div></div>
+                  <div class="toggle" onclick="this.classList.toggle('on')"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="settings-section">
+              <div class="settings-section-title">
+                <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0112 0v2"/></svg>
+                Account
+              </div>
+              <div class="card">
+                <div style="display:flex;align-items:center;gap:16px;margin-bottom:1.5rem;">
+                  <div class="avatar" style="width:52px;height:52px;font-size:16px;">AD</div>
+                  <div>
+                    <div style="font-weight:700;font-size:16px;">Admin User</div>
+                    <div style="font-size:13px;color:var(--text-muted);">admin@autoanalytics.ai</div>
+                    <div style="font-size:11px;margin-top:4px;"><span class="tag success">Pro Plan</span></div>
+                  </div>
+                </div>
+                <div class="settings-row">
+                  <div><div class="settings-label">API Key (Gemini)</div><div class="settings-desc" style="font-family:var(--font-mono);font-size:11px;color:var(--teal-400);">AIza••••••••••••••••••</div></div>
+                  <span style="font-size:12px;color:var(--accent);cursor:pointer;font-weight:600;">Update</span>
+                </div>
+                <div class="settings-row">
+                  <div><div class="settings-label">Plan</div><div class="settings-desc">AutoAnalytics Pro — unlimited agents</div></div>
+                  <span style="font-size:12px;color:var(--accent);cursor:pointer;font-weight:600;">Upgrade</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+</body>
+<script src="script.js"></script>
+</html>
